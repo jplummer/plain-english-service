@@ -13,7 +13,8 @@ class WordListManager {
     private var commonWords: Set<String> = []
     private let wordListFiles: [(name: String, ext: String)] = [
         ("google-10000-english", "txt"),
-        ("upgoer5-1000", "txt")
+        ("upgoer5-1000", "txt"),
+        ("wiktionary-tv-movie-2006", "txt")
     ]
     
     private init() {

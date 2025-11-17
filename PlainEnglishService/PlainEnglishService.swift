@@ -48,7 +48,7 @@ class PlainEnglishService: NSObject {
     private func formatResults(uncommonWords: [String], totalWords: Int) -> String {
         let wordCount = WordListManager.shared.wordCount
         if uncommonWords.isEmpty {
-            return "✅ All words are common!\n\nAll words in the selected text are among the \(wordCount) most common English words (from Google 10k and Upgoer 5 dictionaries)."
+            return "✅ All words are common!\n\nAll words in the selected text are among the \(wordCount) most common English words (from Google 10k, Upgoer 5, and Wiktionary TV/Movie Scripts dictionaries)."
         }
         
         // Sort words alphabetically (case-insensitive)
