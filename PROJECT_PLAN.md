@@ -9,158 +9,80 @@ We'll use **Xcode with a Service Extension** for maximum flexibility and power.
 
 ## Current Status
 
-**🎉 Project Complete and Functional!**
+**Core functionality complete but unpolished**
 
-The service is fully implemented and working. It identifies uncommon words in selected text using multiple dictionaries (Google 10k + Upgoer 5), displays results in a non-destructive alert dialog with alphabetical sorting, and includes clipboard copy functionality.
+The service is implemented and working. It identifies uncommon words in selected text using multiple dictionaries (Google 10k and Wiktionary TV/Movie Scripts), displays results in a non-destructive alert dialog with alphabetical sorting, and includes clipboard copy functionality.
+
+**Note**: Currently requires Xcode to build and run. Distribution scripts and documentation are prepared, but the service is not yet available as a standalone installer for end users.
 
 ## Implementation Plan
 
-### Phase 1: Setup & Preparation ✅
-1. ✅ Install Xcode
-2. ✅ Create project folder
-3. ✅ Download word lists (`google-10000-english.txt`, `upgoer5-1000.txt`)
-4. ✅ Create Xcode project structure
-5. ✅ Organize word lists in `WordLists/` subdirectory
+### Phase 1: Setup & Preparation
+- [x] Install Xcode
+- [x] Create project folder
+- [x] Download word lists (`google-10000-english.txt`, `upgoer5-1000.txt`)
+- [x] Create Xcode project structure
+- [x] Organize word lists in `WordLists/` subdirectory
 
-### Phase 2: Core Functionality ✅
-1. ✅ **Word list management** (`WordListManager.swift`)
-   - ✅ Load multiple word lists from `WordLists/` subdirectory
-   - ✅ Currently supports: Google 10k + Upgoer 5 dictionaries
-   - ✅ Store as a Set for O(1) lookup
-   - ✅ Handle word normalization (lowercase, punctuation)
-   - ✅ Merge words from multiple dictionaries
+### Phase 2: Core Functionality
+1. **Word list management** (`WordListManager.swift`)
+   - [x] Load multiple word lists from `WordLists/` subdirectory
+   - [x] Currently supports: Google 10k + Upgoer 5 dictionaries
+   - [x] Store as a Set for O(1) lookup
+   - [x] Handle word normalization (lowercase, punctuation)
+   - [x] Merge words from multiple dictionaries
 
-2. ✅ **Text processing** (`WordProcessor.swift`)
-   - ✅ Tokenize selected text into words
-   - ✅ Normalize words (lowercase, remove punctuation)
-   - ✅ Compare against word list
-   - ✅ Identify uncommon words
-   - ✅ Handle numbers (filtered out)
-   - ✅ Deduplicate results
+2. **Text processing** (`WordProcessor.swift`)
+   - [x] Tokenize selected text into words
+   - [x] Normalize words (lowercase, remove punctuation)
+   - [x] Compare against word list
+   - [x] Identify uncommon words
+   - [x] Handle numbers (filtered out)
+   - [x] Deduplicate results
 
-3. ✅ **Service implementation** (`PlainEnglishService.swift`, `main.swift`, `Info.plist`)
-   - ✅ Create Service Extension
-   - ✅ Handle text input from Services menu
-   - ✅ Process and return results (non-destructive - preserves original text)
-   - ✅ Register service with macOS using `NSRegisterServicesProvider`
-   - ✅ Activate app for alert display
+3. **Service implementation** (`PlainEnglishService.swift`, `main.swift`, `Info.plist`)
+   - [x] Create Service Extension
+   - [x] Handle text input from Services menu
+   - [x] Process and return results (non-destructive - preserves original text)
+   - [x] Register service with macOS using `NSRegisterServicesProvider`
+   - [x] Activate app for alert display
 
-### Phase 3: User Interface ✅
-1. ✅ **Result display:**
-   - ✅ Show alert with list of uncommon words
-   - ✅ Words sorted alphabetically (case-insensitive)
-   - ✅ Option to copy to clipboard
-   - ✅ Show count of uncommon words
-   - ✅ Handle empty results (all words common)
-   - ✅ Display total word count from all dictionaries
+### Phase 3: User Interface
+**Result display:**
+   - [x] Show alert with list of uncommon words
+   - [x] Words sorted alphabetically (case-insensitive)
+   - [x] Option to copy to clipboard
+   - [x] Show count of uncommon words
+   - [x] Handle empty results (all words common)
+   - [x] Display total word count from all dictionaries
 
-### Phase 4: Testing & Polish ✅
-1. ✅ Basic testing complete - service is functional
-2. ✅ Verified non-destructive operation (doesn't replace selected text)
-3. ✅ Verified word list loading from subdirectory
+### Phase 4: Testing & Polish
+- [x] Basic testing complete - service is functional
+- [x] Verified non-destructive operation (doesn't replace selected text)
+- [x] Verified word list loading from subdirectory
 
-## Technical Details
+### Phase 5: Improvement
+- [ ] Improve how results are displayed and related to the text in question
 
-### Key Components
-1. ✅ **Service Extension** (`PlainEnglishService.swift`) - Handles the actual processing
-2. ✅ **Word List Manager** (`WordListManager.swift`) - Loads and manages multiple dictionaries
-3. ✅ **Word Lists** (`WordLists/` directory) - Contains dictionary files (Google 10k, Upgoer 5)
-4. ✅ **Text Processor** (`WordProcessor.swift`) - Tokenizes and normalizes text
+### Phase 6: Make ready for distribution
+1. **One-time Setup**
+   - [x] Create DMG build script (`scripts/create_dmg.sh`)
+   - [x] Distribution documentation (`scripts/DISTRIBUTION.md`)
+   - [ ] Code signing configuration (requires Apple Developer account)
+   - [ ] Notarization setup (requires Apple Developer account)
 
-### macOS Services Architecture
-- Services are accessible via right-click context menu
-- They receive selected text/data as input
-- Services are registered via Info.plist and `NSRegisterServicesProvider`
+2. **Release Process** (for each release)
+   - [ ] Update version numbers
+   - [ ] Build Release version
+   - [ ] Code sign with Developer ID
+   - [ ] Create DMG using build script
+   - [ ] Notarize with Apple
+   - [ ] Test installation
+   - [ ] Publish to GitHub Releases or website
 
-## Resources
-- [Apple Services Documentation](https://developer.apple.com/documentation/appkit/nsservicesmenu)
-- [Swift Programming Language](https://swift.org/)
-- [Word List Source](https://github.com/first20hours/google-10000-english)
+**Note**: Distribution methods available include DMG (recommended), PKG installer, Mac App Store (requires sandboxing), and Homebrew (for developer tools). See `scripts/DISTRIBUTION.md` for details.
 
-## Word List Sources
+## Future Ideas
+See `FUTURE.md` for potential future enhancements and additional dictionary sources.
 
-### Currently Implemented ✅
-1. **Google 10,000 English Words (GitHub)**
-   - **Source**: [github.com/first20hours/google-10000-english](https://github.com/first20hours/google-10000-english)
-   - **Corpus**: Google's Trillion Word Corpus
-   - **Format**: Plain text, one word per line
-   - **Features**: 
-     - Sorted by frequency
-     - Available in multiple formats (with/without swear words, by word length)
-     - Easy to download and use
-   - **Status**: ✅ Currently implemented
-
-2. **Upgoer 5 - 1000 Most Common Words**
-   - **Source**: Inspired by [Upgoer 6](https://splasho.com/upgoer6/) and Randall Munroe's "Thing Explainer"
-   - **Purpose**: Ultra-plain English dictionary (only the 1000 most common words)
-   - **Status**: ✅ Currently implemented
-   - **Note**: Combined with Google 10k for broader coverage
-
-### Future Dictionary Additions ⏳
-The following dictionaries can be added to the `WordLists/` directory for enhanced coverage:
-
-1. **Top 10,000 English Words**
-   - **Source**: [top10000words.com](https://www.top10000words.com/english/top-10000-english-words)
-   - **Format**: Web-based list, ranked by frequency
-   - **Pros**: Simple, straightforward list
-   - **Cons**: May require scraping to download programmatically
-
-2. **Sketch Engine - English Word Lists**
-   - **Source**: [sketchengine.eu/english-word-list](https://www.sketchengine.eu/english-word-list/)
-   - **Corpus**: Large multi-source corpus
-   - **Format**: Downloadable word lists
-   - **Features**: 
-     - Includes most common words, nouns, verbs, adjectives, prepositions
-     - Sorted by frequency
-     - Comprehensive coverage
-   - **Note**: Free tier available, may have limitations
-
-3. **Corpus of Contemporary American English (COCA)**
-   - **Source**: [wordfrequency.info](https://www.wordfrequency.info/f5.asp)
-   - **Corpus**: 450-million-word corpus
-   - **Format**: Free download available
-   - **Features**: 
-     - Top 5,000 words/lemmas available for free
-     - Includes lemma and part of speech
-     - Top 10,000 words available for purchase
-   - **Limitation**: Free version limited to 5,000 words
-
-4. **General Service Lists (GSL/NGSL)**
-   - **Sources**: 
-     - General Service List (GSL): ~2,000 words (1953)
-     - New General Service List (NGSL): ~2,809 words
-   - **Purpose**: Designed for English language learners
-   - **Coverage**: NGSL offers 92%+ coverage for general English texts
-   - **Note**: Smaller than 10k, but highly curated for practical use
-
-5. **Wiktionary TV and Movie Scripts Frequency List (2006)**
-   - **Source**: [Wiktionary:Frequency lists/English/TV and Movie Scripts (2006)](https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/English/TV_and_Movie_Scripts_(2006))
-   - **Corpus**: 29,213,800 words from TV and movie scripts and transcripts
-   - **Format**: HTML pages segmented into ranges (1-1000, 1001-2000, etc.)
-   - **Coverage**: 
-     - Top 1,000 words cover 85.5% of all words
-     - Top 10,000 words cover 97.2% of all words
-   - **Features**: 
-     - Based on conversational/spoken English from media
-     - Includes different word forms (run, running, ran)
-     - Segmented for easy access to specific frequency ranges
-   - **Pros**: Reflects natural spoken language patterns
-   - **Cons**: Requires HTML parsing/extraction to convert to plain text format
-   - **Note**: Would need a script to download and parse the segmented HTML pages
-
-### Future Enhancements
-- Additional dictionaries (see Future Dictionary Additions below)
-- Enhanced edge case handling (URLs, email addresses, contractions)
-- Performance optimizations for very large texts
-- User preferences/configuration options
-- Custom user dictionaries
-
-### Implementation Notes
-- ✅ Current implementation uses multiple dictionaries:
-  - `google-10000-english.txt` (10,000 words)
-  - `upgoer5-1000.txt` (1,000 words)
-- ✅ Word lists are stored in `WordLists/` subdirectory
-- ✅ `WordListManager` automatically loads all dictionaries from the subdirectory
-- ✅ Words from all dictionaries are merged into a single Set for O(1) lookup
-- ✅ Easy to add new dictionaries: just add the file to `WordLists/` and update `wordListFiles` array in `WordListManager.swift`
 
